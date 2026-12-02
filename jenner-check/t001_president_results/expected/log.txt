@@ -1,0 +1,255 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          *	Paige Reynolds												*
+4          *	PROJECT: Analyzing Election Results;						*
+5          *	Data Set from: dataverse.harvard.edu						*;
+6
+7          ODS GRAPHICS ON ;
+NOTE: ODS Graphics is ON (format=SVG).
+8          OPTIONS NODATE NONUMBER ORIENTATION=LANDSCAPE;
+NOTE: Option ORIENTATION changed to LANDSCAPE.
+9
+10         *	ACCESSING DATA;												*
+11
+12         *	The import statement points to the excel file in			*
+13         *	my file directory and exports it to the work library		*;
+14
+15         DATA work.president;
+16         	INFILE DATALINES DSD TRUNCOVER;
+17         	LENGTH state $14 state_po $2 candidate $20 party_simplified $12;
+18         	INPUT year state $ state_po $ candidate $ party_simplified $ candidatevotes totalvotes;
+19         	writein=0; party_detailed=party_simplified; version=20210101;
+20         	state_fips=0; state_ic=0; state_cen=0; office='US PRESIDENT';
+21         	DATALINES;
+38         ;
+39         run;
+NOTE: DATA WORK.PRESIDENT
+
+NOTE: Processing inline DATALINES (16 lines)
+
+NOTE: The data set WORK.PRESIDENT has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+40
+41         *	CLEANING DATA												*;
+42
+43         DATA president1;
+44         	SET work.president;
+45         	statepercent=(candidatevotes/totalvotes)*100;
+46         	IF candidate=" " then candidate="N/A";
+47         	FORMAT candidatevotes totalvotes comma10.;
+48         	FORMAT statepercent 8.2;
+49         	DROP writein party_detailed version state_po state_fips state_ic state_cen
+50         		office;
+51         run;
+NOTE: DATA WORK.PRESIDENT1
+
+
+NOTE: There were 16 observations read from the data set WORK.PRESIDENT.
+NOTE: The data set WORK.PRESIDENT1 has 16 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         PROC SORT DATA=work.president1;
+54         	BY year state DESCENDING statepercent;
+55         run;
+NOTE: PROC SORT data=WORK.PRESIDENT1
+
+NOTE: There were 16 observations read from the data set WORK.PRESIDENT1.
+NOTE: The data set WORK.PRESIDENT1 has 16 observations and 7 variables.
+NOTE: PROC SORT statement used.
+56
+57         DATA winning_party;
+58         	SET work.president1;
+59         	BY year state;
+60         	IF first.state then output;
+61         run;
+NOTE: DATA WORK.WINNING_PARTY
+
+
+NOTE: There were 16 observations read from the data set WORK.PRESIDENT1.
+NOTE: The data set WORK.WINNING_PARTY has 7 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+62
+63         DATA sc_president;
+64         	SET work.president;
+65         	BY year;
+66         	statepercent=(candidatevotes/totalvotes)*100;
+67         	IF candidate=" " then candidate="N/A";
+68         	FORMAT candidatevotes totalvotes comma10.;
+69         	FORMAT statepercent 8.2;
+70         	WHERE state_po="SC";
+71         	DROP writein party_detailed version state_po state_fips state_ic state_cen
+72         		office;
+73         run;
+NOTE: DATA WORK.SC_PRESIDENT
+
+
+NOTE: There were 7 observations read from the data set WORK.PRESIDENT.
+      WHERE state_po='SC';
+NOTE: The data set WORK.SC_PRESIDENT has 7 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74
+75         PROC SORT DATA=work.sc_president;
+76         	BY year DESCENDING statepercent;
+77         run;
+NOTE: PROC SORT data=WORK.SC_PRESIDENT
+
+NOTE: There were 7 observations read from the data set WORK.SC_PRESIDENT.
+NOTE: The data set WORK.SC_PRESIDENT has 7 observations and 7 variables.
+NOTE: PROC SORT statement used.
+78
+79         DATA winning_partysc;
+80         	SET work.sc_president;
+81         	BY year;
+82         	IF first.year then output;
+83         run;
+NOTE: DATA WORK.WINNING_PARTYSC
+
+
+NOTE: There were 7 observations read from the data set WORK.SC_PRESIDENT.
+NOTE: The data set WORK.WINNING_PARTYSC has 3 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84
+85
+86
+87
+88         *	EXPLORING DATA - FIRST 20 OBSERVATIONS						*;
+89
+90         PROC PRINT DATA=work.president1(OBS=20) NOOBS;
+91         run;
+NOTE: PROC PRINT data=WORK.PRESIDENT1
+
+NOTE: PROC PRINT completed: 16 observations printed, 7 variables
+
+NOTE: There were 16 observations read from the data set WORK.PRESIDENT1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+92
+93
+94         PROC PRINT DATA=work.winning_party(OBS=20) NOOBS;
+95         run;
+NOTE: PROC PRINT data=WORK.WINNING_PARTY
+
+NOTE: PROC PRINT completed: 7 observations printed, 7 variables
+
+NOTE: There were 7 observations read from the data set WORK.WINNING_PARTY.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         PROC PRINT DATA=work.sc_president(OBS=20) NOOBS;
+98         run;
+NOTE: PROC PRINT data=WORK.SC_PRESIDENT
+
+NOTE: PROC PRINT completed: 7 observations printed, 7 variables
+
+NOTE: There were 7 observations read from the data set WORK.SC_PRESIDENT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99
+100        PROC PRINT DATA=work.winning_partysc (OBS=20) NOOBS;
+101        run;
+NOTE: PROC PRINT data=WORK.WINNING_PARTYSC
+
+NOTE: PROC PRINT completed: 3 observations printed, 7 variables
+
+NOTE: There were 3 observations read from the data set WORK.WINNING_PARTYSC.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102
+103        *	ANALYZING AND MODELING DATA									*;
+104
+105        ODS NOPROCTITLE;
+106
+107        PROC SGPLOT DATA = work.winning_party;
+108        	VBAR year / GROUP=party_simplified GROUPDISPLAY=CLUSTER;
+109        	TITLE 'Political Party Results Since 1976';
+110        RUN;
+NOTE: PROC SGPLOT data=WORK.WINNING_PARTY
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+111
+112        PROC FREQ DATA=work.winning_party;
+113        	TABLES party_simplified*year / NOCUM NOROW NOPERCENT;
+114        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+115
+116        title1 'Voter Turnout Since 1976: DEMOCRAT';
+117        PROC MEANS DATA=work.winning_party SUM NONOBS;
+118        	CLASS year;
+119        	WHERE party_simplified='DEMOCRAT';
+120        	VAR candidatevotes;
+121        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+122
+123        title1 'Voter Turnout Since 1976: REPUBLICAN';
+124        PROC MEANS DATA=work.winning_party SUM NONOBS;
+125        	CLASS year;
+126        	WHERE party_simplified='REPUBLICAN';
+127        	VAR candidatevotes;
+128        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+129
+130
+131
+132        title1 'TOTAL Trump Votes 2020';
+133        PROC MEANS DATA=work.president1 SUM;
+134        	WHERE SUBSTR(candidate,1,5)='TRUMP' and year=2020;
+135        	VAR candidatevotes;
+136        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+137
+138        title1 'TOTAL Biden Votes 2020';
+139        PROC MEANS DATA=work.president1 SUM;
+140        	WHERE SUBSTR(candidate,1,5)='BIDEN' and year=2020;
+141        	VAR candidatevotes;
+142        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+143
+144
+145        PROC SGPLOT DATA = work.winning_partysc;
+146        	VBAR party_simplified;
+147        RUN;
+NOTE: PROC SGPLOT data=WORK.WINNING_PARTYSC
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+148
+149        title1 'Voter Turnout Progression';
+150        PROC SGPLOT DATA = work.winning_partysc;
+151        	SERIES X=year Y=totalvotes / LEGENDLABEL='Total Votes'
+152         MARKERS LINEATTRS = (THICKNESS = 2);
+153        	XAXIS TYPE= DISCRETE;
+154        run;
+NOTE: PROC SGPLOT data=WORK.WINNING_PARTYSC
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+155
+156        *	EXPORTING DATA TO PDF									*;
+157        *	NOTE: The ODS PDF statement is listed previously		*;
+158
+159
+160        ODS GRAPHICS OFF;
+NOTE: ODS Graphics is OFF.
+161
+162
+163
+164
+165

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-02T03:59:28.524907Z",
+  "_captured_run_id": "r_3618437377054a0ebacc774eaf0a366e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PRESIDENT has 16 observations and 14 variables.",
+    "NOTE: The data set WORK.WINNING_PARTY has 7 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
