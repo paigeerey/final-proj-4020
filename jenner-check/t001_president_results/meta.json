@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_president_results",
+  "source_file": "PROJECT.sas",
+  "source_blob_sha": "7ccf3f925eca61ea1abffc50708ce59bb1ce34aa",
+  "source_commit": "b2e0894744e5669f1b3694070955733edb6360b3",
+  "notes": "Election-results analysis; PROC IMPORT of the local xlsx replaced by a 16-row inline DATALINES sample with the same columns, ODS PDF output lines removed; all analysis steps shown run unchanged."
+}

@@ -1,0 +1,113 @@
+
+                                               party_
+      state             candidate              simplified     year    candidatevotes    totalvotes    statepercent
+
+      OHIO              CARTER, JIMMY          DEMOCRAT       1976       2,011,621       4,111,873         48.92
+      OHIO              FORD, GERALD           REPUBLICAN     1976       2,000,505       4,111,873         48.65
+      SOUTH CAROLINA    CARTER, JIMMY          DEMOCRAT       1976         450,825         802,594         56.17
+      SOUTH CAROLINA    FORD, GERALD           REPUBLICAN     1976         346,140         802,594         43.13
+      OHIO              REAGAN, RONALD         REPUBLICAN     1980       2,206,545       4,283,603         51.51
+      OHIO              CARTER, JIMMY          DEMOCRAT       1980       1,752,414       4,283,603         40.91
+      SOUTH CAROLINA    REAGAN, RONALD         REPUBLICAN     1980         439,277         889,093         49.41
+      SOUTH CAROLINA    CARTER, JIMMY          DEMOCRAT       1980         427,560         889,093         48.09
+      OHIO              TRUMP, DONALD J.       REPUBLICAN     2020       3,154,834       5,922,202         53.27
+      OHIO              BIDEN, JOSEPH R. JR    DEMOCRAT       2020       2,679,165       5,922,202         45.24
+      OHIO              HAWKINS, HOWIE         OTHER          2020          11,805       5,922,202          0.20
+      SOUTH CAROLINA    TRUMP, DONALD J.       REPUBLICAN     2020       1,385,103       2,513,329         55.11
+      SOUTH CAROLINA    BIDEN, JOSEPH R. JR    DEMOCRAT       2020       1,091,541       2,513,329         43.43
+      SOUTH CAROLINA    JORGENSEN, JO          LIBERTARIAN    2020          27,916       2,513,329          1.11
+      TEXAS             TRUMP, DONALD J.       REPUBLICAN     2020       5,890,347      11,315,056         52.06
+      TEXAS             BIDEN, JOSEPH R. JR    DEMOCRAT       2020       5,259,126      11,315,056         46.48
+
+
+                                                party_
+        state             candidate           simplified    year    candidatevotes    totalvotes    statepercent
+
+        OHIO              CARTER, JIMMY       DEMOCRAT      1976       2,011,621       4,111,873         48.92
+        SOUTH CAROLINA    CARTER, JIMMY       DEMOCRAT      1976         450,825         802,594         56.17
+        OHIO              REAGAN, RONALD      REPUBLICAN    1980       2,206,545       4,283,603         51.51
+        SOUTH CAROLINA    REAGAN, RONALD      REPUBLICAN    1980         439,277         889,093         49.41
+        OHIO              TRUMP, DONALD J.    REPUBLICAN    2020       3,154,834       5,922,202         53.27
+        SOUTH CAROLINA    TRUMP, DONALD J.    REPUBLICAN    2020       1,385,103       2,513,329         55.11
+        TEXAS             TRUMP, DONALD J.    REPUBLICAN    2020       5,890,347      11,315,056         52.06
+
+
+                                               party_
+      state             candidate              simplified     year    candidatevotes    totalvotes    statepercent
+
+      SOUTH CAROLINA    CARTER, JIMMY          DEMOCRAT       1976         450,825         802,594         56.17
+      SOUTH CAROLINA    FORD, GERALD           REPUBLICAN     1976         346,140         802,594         43.13
+      SOUTH CAROLINA    REAGAN, RONALD         REPUBLICAN     1980         439,277         889,093         49.41
+      SOUTH CAROLINA    CARTER, JIMMY          DEMOCRAT       1980         427,560         889,093         48.09
+      SOUTH CAROLINA    TRUMP, DONALD J.       REPUBLICAN     2020       1,385,103       2,513,329         55.11
+      SOUTH CAROLINA    BIDEN, JOSEPH R. JR    DEMOCRAT       2020       1,091,541       2,513,329         43.43
+      SOUTH CAROLINA    JORGENSEN, JO          LIBERTARIAN    2020          27,916       2,513,329          1.11
+
+
+                                                party_
+        state             candidate           simplified    year    candidatevotes    totalvotes    statepercent
+
+        SOUTH CAROLINA    CARTER, JIMMY       DEMOCRAT      1976         450,825         802,594         56.17
+        SOUTH CAROLINA    REAGAN, RONALD      REPUBLICAN    1980         439,277         889,093         49.41
+        SOUTH CAROLINA    TRUMP, DONALD J.    REPUBLICAN    2020       1,385,103       2,513,329         55.11
+
+
+                                           Political Party Results Since 1976
+
+                                           Table of party_simplified by year
+
+                                     party_simplified     year
+
+                                     Frequency |
+                                     Col Pct   |    1976|    1980|    2020|  Total
+                                     ----------+--------+--------+--------+
+                                     DEMOCRAT  |      2 |      0 |      0 |      2
+                                               | 100.00 |   0.00 |   0.00 |
+                                     ----------+--------+--------+--------+
+                                     REPUBLICAN|      0 |      2 |      3 |      5
+                                               |   0.00 | 100.00 | 100.00 |
+                                     ----------+--------+--------+--------+
+                                     Total            2        2        3        7
+
+
+                                           Voter Turnout Since 1976: DEMOCRAT
+
+                                          Analysis Variable : candidatevotes
+
+                                                    year                Sum
+                                            -------------------------------
+                                                    1976    2462446.0000000
+                                            -------------------------------
+
+
+                                          Voter Turnout Since 1976: REPUBLICAN
+
+                                           Analysis Variable : candidatevotes
+
+                                                    year                 Sum
+                                            --------------------------------
+                                                    1980     2645822.0000000
+
+                                                    2020    10430284.0000000
+                                            --------------------------------
+
+
+                                                 TOTAL Trump Votes 2020
+
+                                           Analysis Variable : candidatevotes
+
+                                                                 Sum
+                                                    ----------------
+                                                    10430284.0000000
+                                                    ----------------
+
+
+                                                 TOTAL Biden Votes 2020
+
+                                          Analysis Variable : candidatevotes
+
+                                                                Sum
+                                                    ---------------
+                                                    9029832.0000000
+                                                    ---------------
+
